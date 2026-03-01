@@ -4,13 +4,10 @@ import datetime
 import django.db.models.deletion
 from django.db import migrations, models
 
-
 class Migration(migrations.Migration):
-
     dependencies = [
         ('livros', '0002_autor'),
     ]
-
     operations = [
         migrations.RemoveField(
             model_name='autor',

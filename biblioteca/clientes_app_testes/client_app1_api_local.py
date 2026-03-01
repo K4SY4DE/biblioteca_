@@ -32,9 +32,9 @@ def listar_livros():
     else:
         print("Não foi possível obter a lista de livros.")
 
-# Executando o "App"
+
 if __name__ == "__main__":
-    # 1. Tenta cadastrar um autor
+   
     cadastrar_autor("Jhon Newton")
-    # 2. Lista os livros
+    
     listar_livros()

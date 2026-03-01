@@ -22,8 +22,6 @@ def get_temperatura(city):
   else:
       return None
 
-
-# Exemplo de uso
 if __name__ == "__main__":
     cidade = "Salvador, BR" 
     temperatura = get_temperatura(cidade)

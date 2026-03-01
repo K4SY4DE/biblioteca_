@@ -8,7 +8,6 @@ class Migration(migrations.Migration):
     dependencies = [
         ('livros', '0005_remove_autor_data_nascimento_remove_livro_autor_and_more'),
     ]
-
     operations = [
         migrations.RemoveField(
             model_name='livro',

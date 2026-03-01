@@ -4,11 +4,9 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('livros', '0001_initial'),
     ]
-
     operations = [
         migrations.CreateModel(
             name='Autor',

@@ -4,11 +4,9 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('livros', '0004_alter_livro_autor'),
     ]
-
     operations = [
         migrations.RemoveField(
             model_name='autor',
