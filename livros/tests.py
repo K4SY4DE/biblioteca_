@@ -69,3 +69,36 @@ class AutorAPITestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         # O OPTIONS no DRF retorna informações de renderização e parsing no corpo
         self.assertIn('actions', response.data)
+
+class LivroModelTest(APITestCase):
+
+    def setUp(self):
+        self.autor = Autor.objects.create(
+            nome="Robert C. Martin"
+        )
+
+        self.livro = Livro.objects.create(
+            titulo="Clean Code",
+            resumo="Livro sobre boas práticas de programação",
+            ano_pub=2008
+        )
+
+        # adicionando autor no ManyToMany
+        self.livro.autores.add(self.autor)
+
+    def test_criacao_livro(self):
+        self.assertEqual(self.livro.titulo, "Clean Code")
+        self.assertEqual(self.livro.ano_pub, 2008)
+        self.assertEqual(self.livro.autores.first().nome, "Robert C. Martin")
+
+    def test_tipo_ano_publicacao(self):
+        self.assertIsInstance(self.livro.ano_pub, int)
+
+    def test_str_representation(self):
+        self.assertEqual(str(self.livro), self.livro.titulo)
+
+    def test_quantidade_livros(self):
+        self.assertEqual(Livro.objects.count(), 1)
+
+    def test_relacionamento_many_to_many(self):
+        self.assertEqual(self.livro.autores.count(), 1)

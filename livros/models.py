@@ -13,7 +13,7 @@ class Livro (models.Model):
     autores = models.ManyToManyField(Autor, related_name="livros", blank=True)
     titulo = models.CharField(max_length=200)
     resumo = models.TextField()
-    data_pub = models.DateField()
+    ano_pub = models.IntegerField()
 
     def __str__(self):
         return self.titulo
